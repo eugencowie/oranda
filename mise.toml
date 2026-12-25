@@ -1,0 +1,7 @@
+[tools]
+mr-boxington = "latest"
+
+[tools.rust]
+version = "1.78" # keep in sync with rust-toolchain.toml
+components = ["clippy", "rustfmt"]
+mr_boxington = true
