@@ -110,12 +110,9 @@ fn fetch_css(dist_dir: &str, release_tag: &str) -> Result<()> {
 }
 
 async fn fetch_oranda(release_tag: &str) -> Result<String> {
-    let oranda_css_request =
-        octolotl::request::ReleaseAsset::new("axodotdev", "oranda", release_tag, "oranda.css");
-    Ok(octolotl::Request::send(&oranda_css_request, true)
-        .await?
-        .text()
-        .await?)
+    let url =
+        format!("https://github.com/axodotdev/oranda/releases/download/{release_tag}/oranda.css");
+    Ok(reqwest::get(url).await?.error_for_status()?.text().await?)
 }
 
 fn get_css_filename(release_tag: &str) -> String {
