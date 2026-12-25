@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.6.6 - 2026-12-25
+
+This is the first release from [eugencowie/oranda](https://github.com/eugencowie/oranda), a fork of axodotdev/oranda. It's only published as archives on GitHub Releases, without the install scripts or the npm, Homebrew and crates.io packages.
+
+Merry Christmas!
+
+### Features
+
+- **`GITHUB_TOKEN` support** - if it's set, oranda uses it to fetch your releases directly from GitHub, which avoids low rate limits on shared CI runners.
+
+### Fixes
+
+- oranda no longer loses all of your releases when the octolotl proxy is down. Release manifests and oranda's CSS are now downloaded directly from GitHub.
+- oranda now compiles with newer versions of GCC.
+
+### Compatibility
+
+- The `gnu` Linux binaries need a newer glibc than before, so they won't start on distros such as Ubuntu 22.04, Debian 12 or RHEL 9. Use the `musl` binaries there instead.
+
+
 ## 0.6.5 - 2024-08-08
 
 Fixes a bug where the linkchecker plugin would fail to locate documentation source on Unix OSs.
