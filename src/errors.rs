@@ -31,10 +31,6 @@ pub enum OrandaError {
     AxoProject(#[from] axoproject::errors::AxoprojectError),
 
     #[error(transparent)]
-    #[diagnostic(transparent)]
-    Octolotl(#[from] octolotl::OctolotlError),
-
-    #[error(transparent)]
     Reqwest(#[from] reqwest::Error),
 
     #[error(transparent)]

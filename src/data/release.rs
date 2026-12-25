@@ -4,7 +4,7 @@ use chrono::DateTime;
 use serde::Serialize;
 
 use crate::config::ArtifactsConfig;
-use crate::data::{cargo_dist, github::GithubRelease, GithubRepo};
+use crate::data::{cargo_dist, github::GithubRelease};
 use crate::errors::*;
 
 use super::artifacts::ReleaseArtifacts;
@@ -102,7 +102,6 @@ pub struct Release {
 impl Release {
     pub async fn new(
         source: ReleaseSource,
-        repo: Option<&GithubRepo>,
         artifacts_config: Option<&ArtifactsConfig>,
     ) -> Result<Self> {
         // If artifacts are disabled then bail out, because all this code is just artifacts stuff
@@ -114,9 +113,9 @@ impl Release {
             });
         };
 
-        let manifest = if let (ReleaseSource::Github(gh_release), Some(repo)) = (&source, repo) {
+        let manifest = if let ReleaseSource::Github(gh_release) = &source {
             if artifacts_config.cargo_dist {
-                Self::fetch_manifest_github(gh_release, repo).await?
+                Self::fetch_manifest_github(gh_release).await?
             } else {
                 None
             }
@@ -165,22 +164,12 @@ impl Release {
         !self.artifacts.installers_by_target().is_empty()
     }
 
-    async fn fetch_manifest_github(
-        gh_release: &GithubRelease,
-        repo: &GithubRepo,
-    ) -> Result<Option<DistManifest>> {
-        let mut encoded_tag = String::new();
-        url_escape::encode_component_to_string(&gh_release.tag_name, &mut encoded_tag);
+    async fn fetch_manifest_github(gh_release: &GithubRelease) -> Result<Option<DistManifest>> {
         if gh_release.has_dist_manifest() {
-            let request = octolotl::request::ReleaseAsset::new(
-                &repo.owner,
-                &repo.name,
-                &encoded_tag,
-                cargo_dist::MANIFEST_FILENAME,
-            );
-            let response = octolotl::Request::send(&request, true)
-                .await?
-                .error_for_status()?;
+            let response =
+                reqwest::get(gh_release.asset_url(cargo_dist::MANIFEST_FILENAME).unwrap())
+                    .await?
+                    .error_for_status()?;
 
             Ok(Self::parse_response(response, &gh_release.tag_name).await?)
         } else {
@@ -189,8 +178,6 @@ impl Release {
     }
 
     async fn fetch_manifest_axodotdev(axo_release: &AxoRelease) -> Result<Option<DistManifest>> {
-        let mut encoded_tag = String::new();
-        url_escape::encode_component_to_string(&axo_release.tag_name, &mut encoded_tag);
         if axo_release.has_dist_manifest() {
             let response = reqwest::get(axo_release.asset_url("dist-manifest.json").unwrap())
                 .await?

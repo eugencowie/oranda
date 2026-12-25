@@ -58,7 +58,6 @@ include_dir = "0.7.3"
 slug = "0.1.4"
 oranda-generate-css = { version = "0.6.5", path = "generate-css" }
 inquire = "0.6.2"
-url-escape = "0.1.1"
 rss = { version = "2.0.6", features = ["atom"] }
 gazenot = "0.2.1"
 

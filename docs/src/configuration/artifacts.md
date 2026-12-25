@@ -34,6 +34,11 @@ the following will happen:
 - A new "Install" page will be generated, containing all artifacts and installers for the latest version
 - A section to quickly install the latest release for the user's current platform will be added to the homepage
 
+## Authenticating with GitHub
+
+oranda fetches your releases without authentication by default. If the `GITHUB_TOKEN` environment variable is set, it
+fetches them directly from GitHub using that token instead, which avoids low rate limits on shared CI runners.
+
 ## Enabling arbitrary GitHub release support
 
 Even if you don't have `cargo-dist` set up, oranda can attempt to glean information about your supported targets and

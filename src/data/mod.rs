@@ -42,11 +42,8 @@ impl Context {
         project_config: &ProjectConfig,
         artifacts_config: Option<&ArtifactsConfig>,
     ) -> Result<Self> {
-        let releases = tokio::runtime::Handle::current().block_on(Self::make_current_release(
-            None,
-            project_config,
-            artifacts_config,
-        ))?;
+        let releases = tokio::runtime::Handle::current()
+            .block_on(Self::make_current_release(project_config, artifacts_config))?;
         Ok(Self::with_releases(
             None,
             releases,
@@ -63,11 +60,8 @@ impl Context {
         let repo = GithubRepo::from_url(repo_url)?;
         let mut releases = Self::fetch_all_github_releases(&repo, artifacts_config)?;
         if releases.is_empty() {
-            releases = tokio::runtime::Handle::current().block_on(Self::make_current_release(
-                Some(&repo),
-                project_config,
-                artifacts_config,
-            ))?;
+            releases = tokio::runtime::Handle::current()
+                .block_on(Self::make_current_release(project_config, artifacts_config))?;
         }
         Ok(Self::with_releases(
             Some(repo),
@@ -88,11 +82,8 @@ impl Context {
         let mut releases =
             Self::fetch_all_axodotdev_releases(package_name, &repo, artifacts_config)?;
         if releases.is_empty() {
-            releases = tokio::runtime::Handle::current().block_on(Self::make_current_release(
-                Some(&repo),
-                project_config,
-                artifacts_config,
-            ))?;
+            releases = tokio::runtime::Handle::current()
+                .block_on(Self::make_current_release(project_config, artifacts_config))?;
         }
         Ok(Self::with_releases(
             Some(repo),
@@ -122,11 +113,7 @@ impl Context {
             tokio::runtime::Handle::current().block_on(GithubRelease::fetch_all(repo))?;
         let all = tokio::runtime::Handle::current().block_on(
             futures_util::future::try_join_all(gh_releases.into_iter().map(|gh_release| {
-                Release::new(
-                    ReleaseSource::Github(gh_release),
-                    Some(repo),
-                    artifacts_config,
-                )
+                Release::new(ReleaseSource::Github(gh_release), artifacts_config)
             })),
         )?;
         Ok(all)
@@ -142,11 +129,7 @@ impl Context {
             .block_on(AxoRelease::fetch_all(package_name, repo))?;
         let all = tokio::runtime::Handle::current().block_on(
             futures_util::future::try_join_all(axo_releases.into_iter().map(|axo_release| {
-                Release::new(
-                    ReleaseSource::Axodotdev(axo_release),
-                    Some(repo),
-                    artifacts_config,
-                )
+                Release::new(ReleaseSource::Axodotdev(axo_release), artifacts_config)
             })),
         )?;
         Ok(all)
@@ -262,7 +245,6 @@ impl Context {
     }
 
     async fn make_current_release(
-        repo: Option<&GithubRepo>,
         project_config: &ProjectConfig,
         artifacts_config: Option<&ArtifactsConfig>,
     ) -> Result<Vec<Release>> {
@@ -272,7 +254,6 @@ impl Context {
                 date: None,
                 prerelease: false,
             }),
-            repo,
             artifacts_config,
         )
         .await?;

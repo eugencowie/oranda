@@ -3,6 +3,8 @@ use crate::errors::*;
 use axoasset::SourceFile;
 use axoproject::GithubRepo;
 use chrono::DateTime;
+use octolotl::Requestable;
+use reqwest::header::USER_AGENT;
 use serde::{Deserialize, Serialize};
 
 use super::artifacts::{File, ReleaseArtifacts};
@@ -48,10 +50,11 @@ pub struct GithubReleaseAsset {
 
 impl GithubRelease {
     pub async fn fetch_all(repo: &GithubRepo) -> Result<Vec<GithubRelease>> {
-        let request = octolotl::request::Releases::new(&repo.owner, &repo.name);
-        match octolotl::Request::send(&request, true).await {
+        match Self::request_all(repo).await {
             Ok(r) => {
-                let res: serde_json::Value = serde_json::from_str(&r.text().await?)?;
+                let mut res: Vec<serde_json::Value> = serde_json::from_str(&r.text().await?)?;
+                // A token with push access also lists drafts, which may not have a publish date
+                res.retain(|release| release["draft"] != true);
                 let pretty_response = serde_json::to_string_pretty(&res)?;
                 let releases = SourceFile::new("", pretty_response)
                     .deserialize_json::<Vec<GithubRelease>>()?;
@@ -79,6 +82,28 @@ impl GithubRelease {
             }
             Err(e) => Err(OrandaError::GithubReleasesFetchError { details: e }),
         }
+    }
+
+    /// Request a repo's releases, preferring an authenticated request to GitHub if
+    /// `GITHUB_TOKEN` is set. Without one, requests go through the octolotl proxy, as GitHub's
+    /// rate limit for unauthenticated requests is low and shared by everyone on the same IP.
+    async fn request_all(
+        repo: &GithubRepo,
+    ) -> std::result::Result<reqwest::Response, octolotl::OctolotlError> {
+        let request = octolotl::request::Releases::new(&repo.owner, &repo.name);
+        let token = std::env::var("GITHUB_TOKEN").unwrap_or_default();
+        if token.is_empty() {
+            return octolotl::Request::send(&request, true).await;
+        }
+
+        let response = reqwest::Client::new()
+            .get(request.github_url())
+            .header(USER_AGENT, "oranda")
+            .bearer_auth(token)
+            .send()
+            .await?
+            .error_for_status()?;
+        Ok(response)
     }
 
     pub fn has_dist_manifest(&self) -> bool {
