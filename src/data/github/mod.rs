@@ -52,7 +52,9 @@ impl GithubRelease {
     pub async fn fetch_all(repo: &GithubRepo) -> Result<Vec<GithubRelease>> {
         match Self::request_all(repo).await {
             Ok(r) => {
-                let res: serde_json::Value = serde_json::from_str(&r.text().await?)?;
+                let mut res: Vec<serde_json::Value> = serde_json::from_str(&r.text().await?)?;
+                // A token with push access also lists drafts, which may not have a publish date
+                res.retain(|release| release["draft"] != true);
                 let pretty_response = serde_json::to_string_pretty(&res)?;
                 let releases = SourceFile::new("", pretty_response)
                     .deserialize_json::<Vec<GithubRelease>>()?;
