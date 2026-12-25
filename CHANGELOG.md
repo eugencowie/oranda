@@ -4,6 +4,8 @@
 
 This is the first release from [eugencowie/oranda](https://github.com/eugencowie/oranda), a fork of axodotdev/oranda. It's only published as archives on GitHub Releases, without the install scripts or the npm, Homebrew and crates.io packages.
 
+Merry Christmas!
+
 ### Features
 
 - **`GITHUB_TOKEN` support** - if it's set, oranda uses it to fetch your releases directly from GitHub, which avoids low rate limits on shared CI runners.
