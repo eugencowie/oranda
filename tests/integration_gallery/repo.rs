@@ -186,7 +186,9 @@ where
         repo_url: &str,
         commit_ref: &str,
     ) -> Result<()> {
-        if repo_dir.exists() {
+        // CI caches can restore the directory without its files. Running git in there would affect
+        // the repo that contains it, which is oranda's own.
+        if repo_dir.join(".git/HEAD").exists() {
             eprintln!("repo already cloned, updating it...");
             CommandInfo::set_working_dir(repo_dir);
             git.output_checked(|c| c.arg("remote").arg("set-url").arg("origin").arg(repo_url))?;
