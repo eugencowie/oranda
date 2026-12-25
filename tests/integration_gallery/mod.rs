@@ -41,6 +41,7 @@ fn gal_axolotlsay() -> Result<()> {
 }
 
 #[test]
+#[ignore = "octolotl's proxy is rate-limited, and its fallback URL for release assets is wrong"]
 fn gal_akaikatana() -> Result<()> {
     let test_name = _function_name!();
     AKAIKATANA_REPACK.run_test(|ctx| {
@@ -62,6 +63,7 @@ fn gal_oranda() -> Result<()> {
 }
 
 #[test]
+#[ignore = "octolotl's proxy is rate-limited, and its fallback URL for release assets is wrong"]
 fn gal_oranda_empty() -> Result<()> {
     let test_name = _function_name!();
     EMPTY_TEST.run_test(|ctx| {
@@ -72,6 +74,7 @@ fn gal_oranda_empty() -> Result<()> {
 }
 
 #[test]
+#[ignore = "octolotl's proxy is rate-limited, and its fallback URL for release assets is wrong"]
 fn gal_oranda_inference() -> Result<()> {
     let test_name = _function_name!();
     INFERENCE_TEST.run_test(|ctx| {
