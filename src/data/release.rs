@@ -178,8 +178,6 @@ impl Release {
     }
 
     async fn fetch_manifest_axodotdev(axo_release: &AxoRelease) -> Result<Option<DistManifest>> {
-        let mut encoded_tag = String::new();
-        url_escape::encode_component_to_string(&axo_release.tag_name, &mut encoded_tag);
         if axo_release.has_dist_manifest() {
             let response = reqwest::get(axo_release.asset_url("dist-manifest.json").unwrap())
                 .await?
