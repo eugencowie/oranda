@@ -52,5 +52,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: swatinem/rust-cache@v2
       - name: Run cargo test
+        env:
+          # Avoids GitHub's low rate limit for unauthenticated requests
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           cargo test --workspace

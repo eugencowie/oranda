@@ -39,7 +39,6 @@ fn selector_get_inner(html: &str, selector: &str) -> String {
 }
 
 #[test]
-#[ignore = "octolotl's proxy is rate-limited, and its fallback URL for release assets is wrong"]
 fn it_adds_additional_css() {
     let _guard = TEST_RUNTIME.enter();
     let mut t = temp_build_dir();
@@ -57,7 +56,6 @@ fn it_adds_additional_css() {
 }
 
 #[test]
-#[ignore = "octolotl's proxy is rate-limited, and its fallback URL for release assets is wrong"]
 fn it_can_point_to_custom_repository() {
     let _guard = TEST_RUNTIME.enter();
     let mut t = temp_build_dir();
@@ -78,7 +76,6 @@ fn it_can_point_to_custom_repository() {
 }
 
 #[test]
-#[ignore = "octolotl's proxy is rate-limited, and its fallback URL for release assets is wrong"]
 fn it_renders_changelog_with_release_content() {
     let _guard = TEST_RUNTIME.enter();
     let mut t = temp_build_dir();
@@ -96,7 +93,6 @@ fn it_renders_changelog_with_release_content() {
 }
 
 #[test]
-#[ignore = "octolotl's proxy is rate-limited, and its fallback URL for release assets is wrong"]
 fn it_adds_oranda_css() {
     let _guard = TEST_RUNTIME.enter();
     let mut t = temp_build_dir();
@@ -109,7 +105,6 @@ fn it_adds_oranda_css() {
 }
 
 #[test]
-#[ignore = "octolotl's proxy is rate-limited, and its fallback URL for release assets is wrong"]
 fn it_adds_oranda_css_with_pinned_version() {
     let _guard = TEST_RUNTIME.enter();
     let mut t = temp_build_dir();
@@ -128,7 +123,6 @@ fn it_adds_oranda_css_with_pinned_version() {
 }
 
 #[test]
-#[ignore = "octolotl's proxy is rate-limited, and its fallback URL for release assets is wrong"]
 fn reads_description() {
     let _guard = TEST_RUNTIME.enter();
     let mut t = temp_build_dir();
@@ -146,7 +140,6 @@ fn reads_description() {
 }
 
 #[test]
-#[ignore = "octolotl's proxy is rate-limited, and its fallback URL for release assets is wrong"]
 fn reads_theme() {
     let _guard = TEST_RUNTIME.enter();
     let mut t = temp_build_dir();
@@ -164,7 +157,6 @@ fn reads_theme() {
 }
 
 #[test]
-#[ignore = "octolotl's proxy is rate-limited, and its fallback URL for release assets is wrong"]
 fn creates_footer() {
     let _guard = TEST_RUNTIME.enter();
     let mut t = temp_build_dir();
@@ -179,7 +171,6 @@ fn creates_footer() {
 }
 
 #[test]
-#[ignore = "octolotl's proxy is rate-limited, and its fallback URL for release assets is wrong"]
 fn creates_downloads_page() {
     let _guard = TEST_RUNTIME.enter();
     let mut t = temp_build_dir();
@@ -199,7 +190,6 @@ fn creates_downloads_page() {
 }
 
 #[test]
-#[ignore = "octolotl's proxy is rate-limited, and its fallback URL for release assets is wrong"]
 fn adds_prefix() {
     let _guard = TEST_RUNTIME.enter();
     let mut t = temp_build_dir();
@@ -218,7 +208,6 @@ fn adds_prefix() {
 }
 
 #[test]
-#[ignore = "octolotl's proxy is rate-limited, and its fallback URL for release assets is wrong"]
 fn it_inserts_plausible_tag() {
     let _guard = TEST_RUNTIME.enter();
     let mut t = temp_build_dir();
