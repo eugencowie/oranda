@@ -97,7 +97,7 @@ fn tailwind_path() -> Result<Utf8PathBuf> {
         // Fetch the binary from GitHub if it doesn't exist
         tracing::info!("Fetching Tailwind binary from GitHub release...");
         let url = format!(
-			"https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-{double}"
+			"https://github.com/tailwindlabs/tailwindcss/releases/download/v3.4.9/tailwindcss-{double}"
 		);
         let handle = tokio::runtime::Handle::current();
         let response = handle.block_on(reqwest::get(url))?;

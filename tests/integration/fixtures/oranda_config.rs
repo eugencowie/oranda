@@ -16,7 +16,7 @@ pub fn from_json(json: serde_json::Value, dir: &mut TempDir) -> Config {
         .project
         .repository
         .as_ref()
-        .is_some_and(|repo| repo == "https://github.com/axodotdev/oranda")
+        .is_some_and(|repo| repo == "https://github.com/eugencowie/oranda")
     {
         config.project.repository = Some("https://github.com/oranda-gallery/oranda".to_string());
     }
