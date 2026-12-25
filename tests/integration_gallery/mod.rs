@@ -30,6 +30,7 @@ macro_rules! _function_name {
 }
 
 #[test]
+#[ignore = "needs www.axo.dev, which is unreachable"]
 fn gal_axolotlsay() -> Result<()> {
     let test_name = _function_name!();
     AXOLOTLSAY.run_test(|ctx| {
@@ -50,6 +51,7 @@ fn gal_akaikatana() -> Result<()> {
 }
 
 #[test]
+#[ignore = "needs www.axo.dev, which is unreachable"]
 fn gal_oranda() -> Result<()> {
     let test_name = _function_name!();
     ORANDA.run_test(|ctx| {
@@ -80,6 +82,7 @@ fn gal_oranda_inference() -> Result<()> {
 }
 
 #[test]
+#[ignore = "needs the output of gal_axolotlsay and gal_oranda, which are ignored"]
 fn gal_workspace() -> Result<()> {
     let test_name = _function_name!();
     let mut num_iters = 0;
