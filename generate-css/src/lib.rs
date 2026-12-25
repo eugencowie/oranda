@@ -18,6 +18,8 @@ const MANIFEST_PATH: &str = env!("CARGO_MANIFEST_DIR");
 const CSS_SRC_PATH: &str = "../oranda-css/css/main.css";
 const TAILWIND_SRC_PATH: &str = "../oranda-css/tailwind.config.js";
 const DEFAULT_CSS_OUTPUT_DIR: &str = "../oranda-css/dist";
+/// The Tailwind release to download. oranda's CSS is written for v3, but the latest release is v4.
+const TAILWIND_VERSION: &str = "v3.4.9";
 
 fn manifest_dir() -> &'static Utf8Path {
     Utf8Path::new(MANIFEST_PATH)
@@ -92,13 +94,13 @@ fn tailwind_path() -> Result<Utf8PathBuf> {
     };
     let mut binary_path = Utf8PathBuf::from(cache_dir.display().to_string());
     LocalAsset::create_dir_all(&binary_path)?;
-    binary_path.push(format!("tailwindcss-{double}"));
+    binary_path.push(format!("tailwindcss-{TAILWIND_VERSION}-{double}"));
     if !binary_path.exists() {
         // Fetch the binary from GitHub if it doesn't exist
         tracing::info!("Fetching Tailwind binary from GitHub release...");
         let url = format!(
-			"https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-{double}"
-		);
+            "https://github.com/tailwindlabs/tailwindcss/releases/download/{TAILWIND_VERSION}/tailwindcss-{double}"
+        );
         let handle = tokio::runtime::Handle::current();
         let response = handle.block_on(reqwest::get(url))?;
         let bytes = handle.block_on(response.bytes())?;

@@ -13,7 +13,7 @@ To build oranda from source, you'll need the following:
 
 oranda can be built from source by running `cargo build --release` (not including the CSS - read below for more).
 Since we use `cargo-dist` to build our binaries for the official distribution of oranda, you may want to
-run `cargo dist build` instead. This
+run `dist build` instead. This
 ensures that you generate the same builds that we do.
 
 ### The trouble with CSS
@@ -32,10 +32,10 @@ we use a `build.rs` file. This file sets configuration variables for one of thes
 - If a file exists at `oranda-css/dist/oranda.css`, oranda will inline that file and use it as its _current_ version,
   meaning it'll insert it into sites unless the user overrides it with a different version. This means you can prebuild
   the CSS using npm, and then run `cargo build` to let it be picked up.
-- If neither of these conditions are true, a Cargo build will produce a binary that'll always fetch the CSS from our
-  GitHub releases. Stricly seen, this is a **worse version of oranda** (because it has to do extra CSS requests), so
-  we suggest not distributing a binary that was built this way. You can check if a binary was built this way by looking
-  out for the following log
+- If neither of these conditions are true, a Cargo build will produce a binary that'll always fetch the CSS from
+  `axodotdev/oranda`'s GitHub releases. Stricly seen, this is a **worse version of oranda** (because it has to do extra
+  CSS requests), so we suggest not distributing a binary that was built this way. You can check if a binary was built
+  this way by looking out for the following log
   line: `warning: This build of oranda will pull CSS directly from GitHub releases! This is probably not what you want.`
 
 > For `cargo install` users: Your `oranda` binary is of the third type in the list above. This is unfortunately a
@@ -48,12 +48,12 @@ using `ORANDA_USE_TAILWIND_BINARY`, depending on which is easier/more conformant
 
 ```sh
 # either:
-ORANDA_USE_TAILWIND_BINARY=true cargo dist build
+ORANDA_USE_TAILWIND_BINARY=true dist build
 
 # or:
 cd oranda-css
 npm run build
 cd ..
-cargo dist build
+dist build
 ```
 
